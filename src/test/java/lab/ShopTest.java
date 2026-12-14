@@ -14,15 +14,15 @@ public class ShopTest extends BaseTest {
         login();
         String mode = System.getProperty("demo", "off");
         boolean inject = mode.equals("fail") || (mode.equals("retry") && attempts.getAndIncrement() == 0);
-        assertEquals(driver().findElement(By.className("title")).getText(),
+        assertEquals(waitFor(By.className("title")).getText(),
                 inject ? "Broken title" : "Products");
     }
 
     @Test(groups = {"smoke", "regression"}, priority = 2, retryAnalyzer = Retry.class)
     public void addBackpack() {
         openCartWithBackpack();
-        assertEquals(driver().findElement(By.className("inventory_item_name")).getText(), "Sauce Labs Backpack");
-        assertEquals(driver().findElement(By.className("shopping_cart_badge")).getText(), "1");
+        assertEquals(waitFor(By.className("inventory_item_name")).getText(), "Sauce Labs Backpack");
+        assertEquals(waitFor(By.className("shopping_cart_badge")).getText(), "1");
     }
 
     @Test(groups = "regression", priority = 3, retryAnalyzer = Retry.class)
@@ -35,7 +35,7 @@ public class ShopTest extends BaseTest {
     @Test(groups = "regression", priority = 4, retryAnalyzer = Retry.class)
     public void sortByPrice() {
         login();
-        new Select(driver().findElement(By.className("product_sort_container"))).selectByValue("lohi");
+        new Select(waitFor(By.className("product_sort_container"))).selectByValue("lohi");
         var prices = driver().findElements(By.className("inventory_item_price")).stream()
                 .map(item -> Double.parseDouble(item.getText().substring(1))).toList();
         assertTrue(prices.size() > 1);
@@ -55,7 +55,7 @@ public class ShopTest extends BaseTest {
     public void accountLogin(String user, int timeout, String expected) {
         submit(user);
         if ("locked".equals(expected)) {
-            assertEquals(driver().findElement(By.cssSelector("[data-test='error']")).getText(),
+            assertEquals(waitFor(By.cssSelector("[data-test='error']")).getText(),
                     "Epic sadface: Sorry, this user has been locked out.");
             return;
         }

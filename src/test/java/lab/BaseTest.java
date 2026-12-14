@@ -80,8 +80,13 @@ public abstract class BaseTest {
                 .until(ExpectedConditions.visibilityOfElementLocated(By.id(id)));
     }
 
+    protected WebElement waitFor(By locator) {
+        return new WebDriverWait(driver(), Duration.ofSeconds(Integer.parseInt(CONFIG.getProperty("timeout"))))
+                .until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
     protected WebElement element(String id) {
-        return visible(id, Integer.parseInt(CONFIG.getProperty("timeout")));
+        return waitFor(By.id(id));
     }
 
     protected void submit(String username) {
