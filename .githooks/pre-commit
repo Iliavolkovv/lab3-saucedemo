@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+./mvnw -B -ntp clean checkstyle:check test -Dgroups=smoke
